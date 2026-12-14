@@ -126,7 +126,6 @@ dialog.msheet{margin:auto 0 0;width:100%;max-width:none;border:0;border-radius:2
   <div class="subs scroll" id="subs"></div>
   <div class="views" id="views" hidden>
     <a href="#home" data-v="home"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M5 10v10h14V10M10 20v-5h4v5"/></svg>Home</a>
-    <a href="#find" data-v="find"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5M11 8v6M8 11h6"/></svg>Find</a>
     <a href="#components" data-v="components"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg><span class="ll">Components</span><span class="ls">UI</span></a>
     <a href="#mobile" data-v="mobile" class="xm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 18h2"/></svg><span class="ll">Mobile web</span><span class="ls">Mobile</span></a>
     <a href="#flows" data-v="flows" class="xm"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M6 8.5V12a3 3 0 0 0 3 3h6a3 3 0 0 1 3 .5"/></svg>Flows</a>
@@ -559,11 +558,6 @@ html{scroll-padding-top:104px}
     <div id="gres" aria-live="polite"></div>
   </div></section>
   <section class="band" style="padding-top:8px"><div class="wrap"><h2 class="hh">Browse by stage</h2><div id="tiles"></div></div></section>
-</div>
-
-<div data-view="find" hidden>
-  <div class="vi band"><div class="wrap"><h2>What do you need?</h2><p>Find the sentence closest to what you want your app to do. Each one names the components, flows or backend modules to ask your AI for.</p><ol class="how"><li>Find your need, or search for it</li><li>Tap a name to see its card</li><li>Copy the prompt into your AI tool</li></ol></div></div>
-  <div id="g-find"></div>
 </div>
 
 <div data-view="components" hidden>
@@ -1139,147 +1133,6 @@ Si(`Quiz, game or campaign microsite`,`Quiz, contest, interactive campaign`,`n|h
 ]}
 ];
 
-const Nd=(n,r,t)=>({n,r,t});
-const N=[
-{id:'n-input',n:'Collect input',b:'When people need to type, choose or upload something.',k:[
-Nd("Let people type a short answer such as a name or email",["u:Text field","m:Phone keyboards"],"Put a visible label above the field, use the right input type, and show errors under the field after people leave it."),
-Nd("Let people choose one option from two to six",["u:Radio group","u:Segmented control"],"Radio buttons for form answers; a segmented control for switching a view instantly."),
-Nd("Let people choose one option from a long list",["u:Select","u:Combobox"],"A select for up to about 15 options; past that, a combobox that filters as people type."),
-Nd("Let people choose several options",["u:Checkbox","u:Multi-select"],"Checkboxes when every option fits on screen; a multi-select with chips when the list is long."),
-Nd("Turn a setting on or off instantly",["u:Toggle switch"],"A switch takes effect at once. If the form has a Save button, use a checkbox instead."),
-Nd("Let people choose a number or amount",["u:Slider","u:Number stepper","u:Text field"],"A slider for rough values, a stepper for small counts like guests, a plain field for exact amounts."),
-Nd("Let people pick a date, time or date range",["u:Date picker","u:Date range picker","m:Native pickers"],"Use the phone's own picker on mobile; for birthdates, typed fields are quicker than a calendar."),
-Nd("Let people upload files or photos",["u:File upload","m:Camera and photo upload","b:File and image storage"],"Upload straight to storage with a signed URL and show progress for each file."),
-Nd("Let people write formatted text",["u:Rich text editor"],"Keep the toolbar small and save drafts automatically."),
-Nd("Collect a phone number or a verification code",["u:Phone number input","u:One-time code input"],"Default the country code, and let the code field accept a pasted code."),
-Nd("Collect a long application or form in parts",["f:Multi-step application","u:Stepper","u:Form"],"One topic per step, save progress, and finish with a review page."),
-Nd("Collect a rating or a signature",["u:Rating","u:Signature pad"],"Show the average with the number of ratings; offer a typed name as an alternative to drawing.")
-]},
-{id:'n-find',n:'Help people find things',b:'Search, filter, sort and browse.',k:[
-Nd("Let people search my content",["u:Search field","f:Search","b:Full-text search"],"Start with database full-text search; move to a search engine when you need typo tolerance and speed at scale."),
-Nd("Suggest results while people type",["u:Combobox","b:Autocomplete","b:Debounce and throttle"],"Wait about 250 ms after typing stops before asking the server, and show 5 to 10 suggestions."),
-Nd("Let people narrow a long list by category, price or status",["m:Scrollable filter chips","f:Browse and filter","b:Filtering and facets"],"Keep the chosen filters in the URL so they survive refresh and sharing."),
-Nd("Let people sort a list by price, date or name",["u:Table","b:Sorting"],"Sort in the database for big lists, and add a tie-breaker so items don't jump between pages."),
-Nd("Split a long list into pages",["u:Pagination","b:Pagination"],"Page numbers for tables; cursor-based “Load more” for feeds and big data."),
-Nd("Load more items as people scroll",["u:Infinite scroll","u:Virtualized list","b:Pagination"],"Keep the footer reachable with a Load more button, and virtualise lists of thousands."),
-Nd("Give people a quick way to jump to any page or action",["u:Command palette"],"Open it with Ctrl or ⌘ + K and search across pages and actions."),
-Nd("Show places on a map or find what's nearby",["u:Map","b:Geo search"],"Store locations with a spatial index and always offer a list view too."),
-Nd("Recommend similar or popular items",["b:Ranking and recommendations","b:Semantic search"],"Start with popularity plus time decay; add similarity once you have enough data.")
-]},
-{id:'n-nav',n:'Navigation',b:'Getting people where they want to go.',k:[
-Nd("Give a website its main menu",["u:Navigation bar","m:Off-canvas menu","u:Footer"],"Up to about seven links on desktop; on phones, a menu button labelled “Menu”."),
-Nd("Move around an app with several main sections",["u:Sidebar","m:Bottom tab bar"],"A sidebar on desktop and a bottom tab bar of three to five items on phones."),
-Nd("Switch between views of the same content",["u:Tabs","u:Segmented control"],"Tabs for sections of a page; a segmented control for list, grid or calendar views."),
-Nd("Show where people are in a deep structure",["u:Breadcrumb","u:Tree view"],"Breadcrumbs for pages three or more levels deep; a tree for browsing folders."),
-Nd("Offer a few actions on one item",["u:Dropdown menu","m:Action sheet","u:Context menu"],"A three-dot menu on desktop, an action sheet on phones, with delete last and in red."),
-Nd("Help people move around a long page",["u:Table of contents","m:Hide-on-scroll header"],"A sticky “On this page” list on wide screens.")
-]},
-{id:'n-show',n:'Show information',b:'Displaying records, numbers, media and status.',k:[
-Nd("Show many records to compare, sort or edit",["u:Table","u:Description list"],"A table for many records, a description list for the details of one."),
-Nd("Show items as visual tiles, like products or posts",["u:Card","u:Masonry"],"One subject and one main action per card, with images in the same ratio."),
-Nd("Show key numbers and trends on a dashboard",["u:Stat","u:Chart","w:Admin or analytics dashboard"],"Each number with its change and period; chart titles that state the finding."),
-Nd("Show activity or change history",["u:Timeline","b:Audit log"],"Newest first, grouped by day, with exact times on hover."),
-Nd("Show tasks moving through stages",["u:Kanban board","u:Drag and drop"],"Columns for stages, with a “Move to” menu as well as dragging."),
-Nd("Show events or bookings on a calendar",["u:Calendar","u:Gantt chart"],"Month, week and day views; a Gantt chart for project schedules."),
-Nd("Show FAQs or extra detail without clutter",["u:Accordion","u:Tooltip","u:Popover"],"Accordions for FAQs; tooltips only for short hints on icons."),
-Nd("Show photos, galleries or video",["u:Lightbox","u:Carousel","u:Media player","b:Image processing"],"Resize images on upload and serve WebP or AVIF in several sizes."),
-Nd("Show people, statuses or categories",["u:Avatar","u:Badge","u:Tag"],"Pair status colours with words; show initials when there is no photo."),
-Nd("Show code or text people need to copy",["u:Code block","u:Copy to clipboard"],"A Copy button that changes to “Copied” for a moment.")
-]},
-{id:'n-feedback',n:'Feedback and guidance',b:'Telling people what happened and what to do next.',k:[
-Nd("Confirm that an action worked",["u:Toast"],"A short message for a few seconds, with Undo where possible."),
-Nd("Warn about a problem on the page",["u:Alert","f:Recover from an error"],"Say what happened and how to fix it, next to where it matters."),
-Nd("Double-check before deleting",["u:Confirmation dialog","f:Delete and undo"],"Offer Undo for things you can restore; confirm only permanent deletions."),
-Nd("Show that something is loading",["u:Skeleton","u:Spinner","u:Progress bar"],"Skeletons for content, a spinner for short waits, a progress bar when you know the total."),
-Nd("Fill a screen that has no data yet",["u:Empty state","f:From empty to first item"],"Explain what will appear and give one button to create the first item."),
-Nd("Show extra options without leaving the page",["u:Drawer","m:Bottom sheet","u:Popover","u:Modal dialog"],"A popover for small content, a drawer or bottom sheet for editing, a dialog only when full focus is needed."),
-Nd("Guide first-time users",["f:Onboarding","u:Onboarding tour"],"Get people to a first result quickly; keep any tour to four steps and skippable."),
-Nd("Notify people about updates",["u:Notification centre","m:Notification permission","b:Email, SMS and WhatsApp"],"In-app first, email for important events, push only after people opt in."),
-Nd("Keep working when the connection drops",["m:Offline banner","b:Offline sync and conflicts"],"Tell people what still works, queue their changes and sync when back online.")
-]},
-{id:'n-look',n:'Look and feel',b:'Colours, fonts and spacing that stay consistent across screens.',k:[
-Nd("Pick colours and fonts for the whole app",["s:Calm neutral","s:Friendly playful","s:Public service"],"Choose one complete style and paste its prompt at the start of your project."),
-Nd("Make every screen look consistent",["s:Comfortable","s:Calm neutral"],"Keep the style prompt in your AI tool's project instructions so every request follows it."),
-Nd("Use fonts that support Malayalam",["s:Noto Sans and Noto Sans Malayalam","s:Manjari and Inter","s:Anek Malayalam and Noto Sans"],"Pick a font with both scripts, or pair a Malayalam font with a matching Latin one."),
-Nd("Fit more data on each screen",["s:Compact","u:Table"],"Tighter rows and smaller text for tables, while keeping 44 px tap areas on phones."),
-Nd("Show success, warning and error the same way everywhere",["s:Status colours","u:Alert"],"Always pair the colour with an icon and a word."),
-Nd("Make charts readable for colour-blind people",["s:Colour-blind safe chart colours","u:Chart"],"Use a tested palette and label series directly."),
-Nd("Add dark mode",["s:Dark mode mapping","d:Theme switcher","u:Theme switcher"],"Follow the system setting, and map colours instead of inverting them."),
-Nd("Choose a colour scheme",["d:Neutral plus one accent","d:Complementary","d:The 60-30-10 rule"],"Neutral plus one accent is the safest; use 60-30-10 for proportions."),
-Nd("Decide how rounded corners should be",["d:Choosing a corner style","d:Corner radius scale","d:Nested corners"],"Pick a few radius values and reuse them everywhere."),
-Nd("Add depth to cards and menus",["d:Shadows and elevation","d:Borders and dividers"],"Soft shadows by level; lighter surfaces instead in dark mode."),
-Nd("Pick a visual style for the app",["d:Flat and minimal","d:Glassmorphism","d:Neo-brutalism"],"Flat and minimal suits most apps; bolder styles suit creative brands."),
-Nd("Make buttons feel responsive",["i:Press feedback","i:Loading to success","i:Hover lift"],"Instant press feedback, then a clear end state."),
-Nd("Make forms feel friendly",["i:Floating label","i:Error shake","i:Focus glow"],"Show focus clearly and explain errors in words."),
-Nd("Add smooth animations without overdoing it",["i:Duration scale","i:Easing curves","i:Reduced motion"],"Short durations, ease-out curves, and respect reduced motion.")
-]},
-{id:'n-fix',n:'When something breaks',b:'Jump to the matching symptom in Fix bugs.',k:[
-Nd("My page is blank or looks broken",["x:Blank white page","x:Styles missing or page looks broken","x:Layout breaks on phones"],"Open the browser console first; the first red error usually names the problem."),
-Nd("It works on my computer but not online",["x:Works locally but not online","x:Build fails on deploy","x:Environment variable is undefined"],"Most of these are missing environment variables on the host."),
-Nd("Login keeps failing or looping",["x:Login loop","x:Logged out on refresh","x:Google sign-in error: redirect URI mismatch"],"Check the session cookie and the redirect URLs in your auth settings."),
-Nd("My data isn't saving or showing",["x:Form says saved but nothing is stored","x:Supabase or Firebase returns empty data","x:Saved data doesn't appear until refresh"],"Look in the database directly to see whether the save or the screen is wrong."),
-Nd("Payments go through but orders aren't updated",["x:Paid, but the order isn't marked paid","x:Webhook signature check fails"],"Mark orders paid from the verified webhook only."),
-Nd("The AI keeps breaking my app",["x:The AI keeps breaking things that worked","x:The AI goes round in circles on one bug","g:Save a working version first"],"Commit each working step and ask for one small change at a time.")
-]},
-{id:'n-start',n:'Starting a new project',b:'Pick a proven set of tools and a first prompt.',k:[
-Nd("Choose tools for a new web app",["k:SaaS web app","k:Internal office tool","k:Landing page"],"Start from a recipe; popular tools get better results from AI."),
-Nd("Test an idea quickly",["k:Fastest prototype"],"Use an AI app builder, then export the code to GitHub early."),
-Nd("Build a chatbot that answers from my documents",["k:AI chat over your documents"],"Retrieval with sources, streaming answers and usage limits."),
-Nd("Build a site in English and Malayalam",["k:Bilingual information site","s:Noto Sans and Noto Sans Malayalam"],"Static pages with i18n routing and a CMS for news."),
-Nd("Build an app that works without internet",["k:Installable offline app"],"Store data on the device and sync when back online.")
-]},
-{id:'n-ai',n:'Talking to your AI',b:'Getting the AI to do what you meant.',k:[
-Nd("Get the AI to change only what I asked for",["g:Smallest change only","g:Keep what works","g:Point to the exact place"],"Name the exact spot, ask for the smallest change, and say what must stay the same."),
-Nd("Get a bug fixed properly",["g:Give the full error","g:Expected versus actual","g:Find the cause, not a patch"],"Paste the full error, say what you expected, and ask for the root cause."),
-Nd("Stop the AI rushing ahead on a big task",["g:Ask me questions first","g:Make a plan first","g:One step at a time"],"Questions first, then a plan, then one step at a time with a test after each."),
-Nd("Understand a term my AI keeps using",["g:Hydration","g:CORS","g:Environment variable","g:Migration"],"Search the Words tab for any term you don't recognise."),
-Nd("Make Claude build better-looking UI",["c:frontend-design","c:Impeccable","c:Web design guidelines"],"Install frontend-design first; add Impeccable or the Vercel guidelines for reviews."),
-Nd("Let Claude test my app in a real browser",["c:webapp-testing","c:Playwright CLI"],"Ask Claude to test each change before it says the work is done."),
-Nd("Stop Claude rushing ahead and breaking things",["c:Superpowers","c:Matt Pocock's skills","c:Karpathy guidelines"],"Plan first, build test-first, and keep each change small."),
-Nd("Get Claude to use Supabase, Stripe or Cloudflare correctly",["c:Supabase skills","c:Stripe skills","c:Cloudflare skills"],"Official skills carry current docs that the model may not know."),
-Nd("Teach Claude my own way of working",["c:skill-creator"],"Turn anything you explain twice into a skill."),
-Nd("Check the AI's work before trusting it",["g:Show me how to test it","g:Ask for a security review","g:Save a working version first"],"Ask how to test each change, and save a working version before risky edits.")
-]},
-{id:'n-launch',n:'Getting ready to launch',b:'The jobs between “it works” and “share the link”.',k:[
-Nd("Make my site show up on Google",["l:Give every page its own title and description","l:Add a sitemap and robots.txt","l:Register with Google Search Console and Bing Webmaster Tools"],"Titles, a sitemap and Search Console cover most of what a new site needs."),
-Nd("Make my link look good when shared on WhatsApp",["l:Add Open Graph tags to shareable pages","l:Make a 1200 × 630 px preview image","l:Test the preview before you share"],"Add Open Graph tags and a small 1200 × 630 image, then test by pasting the link."),
-Nd("Add a privacy policy and terms",["l:Publish a privacy policy","l:Publish terms of use","l:Ask for cookie consent where required"],"Say what you collect and why; get legal advice if you handle sensitive data."),
-Nd("Use my own domain name",["l:Buy a domain people can spell aloud","l:Point the domain at your host","l:Set up email on your domain"],"Buy it, add the DNS records your host gives you, and set up email with SPF, DKIM and DMARC."),
-Nd("Check my site is fast enough",["l:Run PageSpeed Insights on key pages","l:Compress and size images"],"Test on mobile first; images are usually the biggest win.")
-]},
-{id:'n-acct',n:'Accounts and money',b:'Sign-in, permissions, payments and bookings.',k:[
-Nd("Let people sign up and log in",["f:Sign up","f:Log in","b:Authentication"],"Use a hosted auth service or a trusted library; never write your own password handling."),
-Nd("Give different users different permissions",["b:Authorization and roles","f:Invite and share"],"Check permissions on the server for every request, not only by hiding buttons."),
-Nd("Take one-time payments",["f:Cart and checkout","b:Payments","b:Webhooks"],"Treat the payment provider's webhook as proof of payment, not the redirect page."),
-Nd("Charge a monthly or yearly subscription",["f:Subscription and billing","b:Payments"],"Let the billing provider handle renewals, receipts and proration."),
-Nd("Let people book a time slot",["f:Booking an appointment","u:Calendar"],"Show free slots first, then send a confirmation with reschedule and cancel links."),
-Nd("Let people change settings or delete their account",["f:Settings changes","f:Delete account and export data"],"Re-check identity for sensitive changes and offer a data export before deletion.")
-]},
-{id:'n-back',n:'Behind the scenes',b:'Backend work your AI needs to set up.',k:[
-Nd("Save data permanently",["b:Database","b:ORM and migrations","b:Backups"],"Postgres is the safe default; change the schema only through migrations."),
-Nd("Run slow work without making people wait",["b:Background jobs"],"Return right away, do the work in a queue, and show progress."),
-Nd("Run something every night or every hour",["b:Scheduled tasks"],"Use your host's cron feature and log each run."),
-Nd("Update screens live when data changes",["b:Real-time updates"],"Server-Sent Events for one-way updates; WebSockets for chat and collaboration."),
-Nd("Send emails, texts or WhatsApp messages",["b:Email, SMS and WhatsApp","b:Background jobs"],"Send from a background job through a delivery service, with SPF, DKIM and DMARC set up."),
-Nd("Make slow pages faster",["b:Caching","b:Pagination","u:Skeleton"],"Cache what is read often and changes rarely, and fetch one page of data at a time."),
-Nd("Stop spam, bots and abuse",["b:Rate limiting and bot protection","b:Input validation"],"Limit sign-up, login and form submissions, and validate every input on the server."),
-Nd("Keep API keys and passwords safe",["b:Secrets and API keys","b:Hashing"],"Keys live in server environment variables, never in frontend code."),
-Nd("Import or export a spreadsheet",["f:Import data","b:Import and export"],"Check each row and report errors by row instead of rejecting the whole file."),
-Nd("Create PDFs such as invoices or certificates",["b:PDF and document generation","u:PDF viewer"],"Render HTML to PDF in a headless browser for the most faithful output."),
-Nd("Add an AI chatbot that answers from my documents",["w:AI chat or assistant app","b:Retrieval-augmented generation","b:LLM features"],"Find the relevant passages, answer from them, and show the sources."),
-Nd("Know when something breaks",["b:Error tracking and logs"],"Add error tracking before launch, with alerts for new errors."),
-Nd("See how people use the app",["b:Analytics","b:Feature flags"],"Track a handful of events tied to your goals, and ask for consent where the law requires it."),
-Nd("Shuffle quiz questions or pick random winners fairly",["b:Random shuffle"],"Use a Fisher–Yates shuffle; never sort with a random comparator."),
-Nd("Handle dates, times and money correctly",["b:Dates and time zones","b:Money and numbers"],"Store times in UTC and money as whole paise or cents."),
-Nd("Put the app online",["b:Hosting and deployment"],"Pick a host that matches your framework, with a preview link for every change.")
-]},
-{id:'n-phone',n:'On phones',b:'Making the app comfortable in one hand.',k:[
-Nd("Make the main button easy to reach on phones",["m:Sticky action bar","m:Thumb zone and touch targets"],"Put it in the bottom third with at least 44 px of tap area."),
-Nd("Let people install the app on their home screen",["m:Install prompt","b:Hosting and deployment"],"Add a web app manifest and a service worker, then offer install after people have used it."),
-Nd("Make forms quick to fill on phones",["m:Phone keyboards","m:Autofill and passkeys","m:Native pickers"],"The right keyboard for each field, autofill names on inputs, native date pickers."),
-Nd("Let people share a page or result",["m:Share button","u:Copy to clipboard"],"Use the phone's share sheet with a copy-link fallback, and give the page a good preview image.")
-]}
-];
 
 const lad=r=>`<div class="lad"><span class="hint">Pick by situation</span>${r.map(([w,c])=>`<div><span>${w}</span><b>${c}</b></div>`).join('')}</div>`;
 const Bk=(n,a,r,k,l,d,x)=>({n,a,lad:r,p:lad(r),k,l,d,x});
@@ -1347,8 +1200,6 @@ Bk("Text and Unicode","For slugs, character limits and multilingual text",[["URL
 ]}
 ];
 
-const VL={components:'UI',mobile:'Mobile',flows:'Flow',websites:'Site',style:'Style',backend:'Backend',launch:'Launch',words:'Words',fix:'Fix',stacks:'Stack',design:'Design',micro:'Motion',skills:'Skill'};
-const PX={u:'components',m:'mobile',f:'flows',w:'websites',s:'style',b:'backend',l:'launch',g:'words',x:'fix',k:'stacks',d:'design',i:'micro',c:'skills'};
 const slug=s=>s.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const lf=s=>/^[A-Z][a-z]/.test(s)?s[0].toLowerCase()+s.slice(1):s;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1358,7 +1209,6 @@ const prompt=(x,v)=>{
  if(v=='design'||v=='micro')return `In my web app, use this ${v=='micro'?'micro-interaction':'design pattern'}: ${x.n}, ${lf(x.a)}. Follow these rules: ${x.d.join('; ')}. Avoid: ${x.x.join('; ')}.${v=='micro'?' Keep it short and switch it off when prefers-reduced-motion is set.':''}${x.css?' Start from this CSS and adapt it to our design tokens: '+x.css:''}`;
  if(v=='words'||v=='fix'||v=='stacks'||v=='skills')return x.e;
  if(v=='launch')return `Before I launch my web app, help me with this task: ${x.n}. ${x.a} Tools I could use: ${x.l.join(', ')}. Tell me exactly what to change, and how to check that it worked.`;
- if(v=='find')return `In my web app I want to ${lf(x.n)}. Build it with ${x.r.map(r=>lf(r.slice(2))).join(' and/or ')}. ${x.t} Make it accessible and mobile friendly.`;
  if(v=='flows')return `Build the “${x.n}” flow in my web app, ${lf(x.a)}. Steps: ${x.s.map((t,k)=>`${k+1}. ${t}`).join('; ')}. Tools to consider: ${x.l.slice(0,3).join(', ')}. ${rules(x)}`;
  if(v=='websites')return `Design and build a ${lf(x.n)} (for example: ${x.a}). Its main job: ${lf(x.j)} Include these pages and sections: ${x.k.join(', ')}. Suggested tools: ${x.l.slice(0,3).join(', ')}. ${rules(x)} Make it responsive and accessible.`;
  if(v=='backend')return `Add ${lf(x.n)} to my web app's backend, ${lf(x.a)}. Choose the approach that fits: ${x.lad.map(([w,c])=>`${lf(w)}: ${c}`).join('; ')}. Ask me which case applies if it isn't clear. Relevant techniques: ${x.k.join(', ')}. ${rules(x)}`;
@@ -1822,14 +1672,13 @@ Cs("Document skills","By Anthropic, official","docx, pdf, xlsx and pptx skills l
 ];
 const STARTERS=[["Any web app","frontend-design, webapp-testing, Superpowers"],["Next.js with Supabase","frontend-design, React best practices, shadcn/ui skill, Supabase skills"],["App on Cloudflare","Cloudflare skills, frontend-design, Playwright CLI"],["Selling something","Stripe skills, Web design guidelines, Trail of Bits security"],["AI chatbot or MCP tool","claude-api, mcp-builder, Supabase skills"],["Before launch","Web design guidelines, Trail of Bits security, webapp-testing"]];
 
-const V={find:{g:N,ph:'What do you need?'},components:{g:C,ph:'Search components',lab:'Libraries known for it'},mobile:{g:M,ph:'Search patterns',lab:'Libraries and tools'},flows:{g:F,ph:'Search flows',lab:'Tools that help'},websites:{g:W,ph:'Search sites',lab:'Build with',kl:'Key pages and sections'},style:{g:S,ph:'Search styles',lab:'Fonts',kl:'Colours'},launch:{g:L,ph:'Search checklist',lab:'Tools'},words:{g:G,ph:'Search words'},fix:{g:X,ph:'Search symptoms'},stacks:{g:K2,ph:'Search stacks',lab:'Tools'},design:{g:D,ph:'Search design',lab:'Tools'},micro:{g:MIC,ph:'Search interactions',lab:'Libraries'},skills:{g:SKL,ph:'Search skills'},backend:{g:B,ph:'Search backend',lab:'Tools and services',kl:'Algorithms and techniques'}};
+const V={components:{g:C,ph:'Search components',lab:'Libraries known for it'},mobile:{g:M,ph:'Search patterns',lab:'Libraries and tools'},flows:{g:F,ph:'Search flows',lab:'Tools that help'},websites:{g:W,ph:'Search sites',lab:'Build with',kl:'Key pages and sections'},style:{g:S,ph:'Search styles',lab:'Fonts',kl:'Colours'},launch:{g:L,ph:'Search checklist',lab:'Tools'},words:{g:G,ph:'Search words'},fix:{g:X,ph:'Search symptoms'},stacks:{g:K2,ph:'Search stacks',lab:'Tools'},design:{g:D,ph:'Search design',lab:'Tools'},micro:{g:MIC,ph:'Search interactions',lab:'Libraries'},skills:{g:SKL,ph:'Search skills'},backend:{g:B,ph:'Search backend',lab:'Tools and services',kl:'Algorithms and techniques'}};
 const card=(x,v)=>{const id='c-'+v+'-'+slug(x.n);
  if(v=='skills')return `<article class="card" id="${id}" data-s="${esc([x.n,x.a,x.j,...x.u].join(' ').toLowerCase())}"><h3>${x.n}</h3><p class="aka">${x.a}${x.pop?`<br><span class="popn">${x.pop}</span>`:''}</p><div class="pv"><div class="term"><pre>${x.ins.map(([l,c])=>`<span># ${esc(l)}</span>\n${esc(c)}`).join('\n')}</pre><button class="b sm" type="button" data-cp>Copy</button></div></div><div class="meta"><div><h4>What it does</h4><p class="job">${x.j}</p></div><div><h4>Use it for</h4><div class="libs">${x.u.map(t=>lib(t)).join('')}</div></div><div><h4>Tips</h4><ul class="do">${x.d.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div><div><h4>Watch out</h4><ul class="no">${x.x.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div><div class="say"><span class="hint">Try asking</span><p>${esc(x.e)}</p><button class="b sm" type="button" data-cp>Copy</button></div></div></article>`;
  if(v=='fix')return `<article class="card need bug" id="${id}" data-s="${esc([x.n,x.a,...x.c,...(x.s||[]),x.e].join(' ').toLowerCase())}"><div><h3>${x.n}</h3><p class="aka" style="margin:4px 0 0">${x.a}</p></div><div><h4>Likely causes</h4><ul class="bl">${x.c.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>${x.s?`<div><h4>Check yourself</h4><ol class="bl">${x.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`:''}<div class="say"><span class="hint">Tell your AI</span><p>${esc(x.e)}</p><button class="b sm" type="button" data-cp>Copy</button></div></article>`;
  if(v=='stacks')return `<article class="card" id="${id}" data-s="${esc([x.n,x.a,x.j,...x.l].join(' ').toLowerCase())}"><h3>${x.n}</h3><p class="aka">${x.a}</p><div class="pv">${x.p}</div><div class="meta"><div><h4>Why this stack</h4><p class="job">${x.j}</p></div><div><h4>Do</h4><ul class="do">${x.d.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div><div><h4>Avoid</h4><ul class="no">${x.x.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div><div class="say"><span class="hint">Starter prompt</span><p>${esc(x.e)}</p><button class="b sm" type="button" data-cp>Copy</button></div></div></article>`;
  if(v=='words')return `<article class="card need wd" id="${id}" data-s="${esc([x.n,x.a,x.m,x.e].join(' ').toLowerCase())}"><div><h3>${x.n}</h3><p class="aka" style="margin:4px 0 0">${x.a}</p></div><p class="tip" style="color:var(--ink)">${x.m}</p><div class="say"><span class="hint">Say it like this</span><p>${esc(x.e)}</p><button class="b sm" type="button" data-cp>Copy</button></div></article>`;
  if(v=='launch')return `<article class="card chk" id="${id}" data-s="${esc([x.n,x.a,...x.l].join(' ').toLowerCase())}"><label class="ck"><input type="checkbox" data-lk="${id}"><span><b>${x.n}</b><span>${x.a}</span></span></label><div class="libs">${x.l.map(l=>lib(l)).join('')}</div>${ai(prompt(x,v))}</article>`;
- if(v=='find')return `<article class="card need" id="${id}" data-s="${esc([x.n,x.t,...x.r.map(r=>r.slice(2))].join(' ').toLowerCase())}"><h3>${x.n}</h3><div class="gos">${x.r.map(r=>`<button type="button" class="go" data-go="${PX[r[0]]}|${esc(r.slice(2))}">${r.slice(2)}<small>${VL[PX[r[0]]]}</small></button>`).join('')}</div><p class="tip">${x.t}</p>${ai(prompt(x,v))}</article>`;
  return `<article class="card" id="${id}" data-s="${esc([x.n,x.a,x.j||'',...x.l,...(x.k||[])].join(' ').toLowerCase())}"><h3>${x.n}</h3><p class="aka">${x.a}</p><div class="pv">${x.p}</div><div class="meta">${x.j?`<div><h4>Main job</h4><p class="job">${x.j}</p></div>`:''}${x.k?`<div><h4>${x.kl||V[v].kl}</h4><div class="libs">${x.k.map(t=>`<span class="lib" style="background:none;border:1px solid var(--ln)">${t}</span>`).join('')}</div></div>`:''}<div><h4>${x.lab||V[v].lab}</h4><div class="libs">${x.l.map(l=>lib(l)).join('')}</div></div><div><h4>Do</h4><ul class="do">${x.d.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div><div><h4>Avoid</h4><ul class="no">${x.x.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>${ai(prompt(x,v))}${x.css?`<details class="ai"><summary>CSS variables</summary><pre><code>${esc(x.css)}</code></pre><button class="b sm" type="button" data-cp>Copy CSS</button></details>`:''}</div></article>`};
 for(const [id,v] of Object.entries(V))document.getElementById('g-'+id).innerHTML=v.g.map(c=>`<section class="sec band" id="${c.id}" data-c="${c.id}"><div class="wrap"><header class="sh"><div><h2>${c.n}</h2><span>${c.k.length}</span></div><p>${c.b}</p></header><div class="cards">${c.k.map(x=>card(x,id)).join('')}</div></div></section>`).join('');
 const libCell=(r)=>{const u=libUrl(r[0]);return u?`<a href="${u}" target="_blank" rel="noopener">${r[0]}</a>`:r[0]};
@@ -1842,8 +1691,8 @@ const q=document.getElementById('q'),cnt=document.getElementById('cnt'),none=doc
 let view='home',grp='all',pend=null,pendq=null;
 const apply=()=>{const root=document.getElementById('g-'+view),t=q.value.trim().toLowerCase(),total=V[view].g.reduce((s,c)=>s+c.k.length,0);let n=0;for(const s of root.children){let v=0;const ok=grp=='all'||grp==s.dataset.c;for(const a of s.querySelectorAll('.card')){const m=ok&&(!t||a.dataset.s.includes(t));a.hidden=!m;if(m)v++}s.hidden=!v;n+=v}cnt.textContent=n==total?String(total):`${n} of ${total}`;none.style.display=n?'none':'block';if(!n)document.getElementById('nonet').textContent=`Nothing in this tab matches "${q.value}". Try another word, or another tab.`};
 const show=id=>{if(!V[id]&&id!='home')id='home';document.body.dataset.v=id;nav(id);if(id=='home'){view=id;for(const d of document.querySelectorAll('[data-view]'))d.hidden=d.dataset.view!='home';for(const a of document.querySelectorAll('.views a,.dlist a'))a.dataset.v==id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');none.style.display='none';return}if(id=='style')loadFonts();view=id;grp='all';q.value='';q.placeholder=V[id].ph;for(const d of document.querySelectorAll('[data-view]'))d.hidden=d.dataset.view!=id;for(const a of document.querySelectorAll('.views a,.dlist a'))a.dataset.v==id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');sel.innerHTML='<option value="all">All groups</option>'+V[id].g.map(c=>`<option value="${c.id}">${c.n}</option>`).join('');apply()};
-const TL={home:['Home','Search everything and browse sections'],stacks:['Stacks','Tool recipes and starter prompts'],websites:['Websites','How to design each kind of site'],flows:['Flows','Step-by-step journeys like sign-up and checkout'],style:['Style','Colours, fonts and spacing to paste in'],design:['Design','Colour schemes, themes, corners, shadows and visual styles'],find:['Find','Match a need to the right thing to build'],components:['Components','Interface building blocks with previews'],mobile:['Mobile web','Phone patterns and app-like features'],micro:['Micro-interactions','Small animations that give feedback'],skills:['Claude skills','Skills to install for frontend, backend and testing'],backend:['Backend','Search, data, security and more'],fix:['Fix bugs','Symptoms, causes and what to tell your AI'],words:['Words','Terms and phrases for better AI results'],launch:['Launch','Checklist before you share the link']};
-const GR=[{id:'plan',n:'Plan',d:'Choose tools, site type, flows and style before you build.',t:['stacks','websites','flows','style','design']},{id:'build',n:'Build',d:'Find the right components, phone patterns and backend pieces.',t:['find','components','mobile','micro','backend','skills']},{id:'fix',n:'Fix',d:'Solve bugs and talk to your AI more clearly.',t:['fix','words']},{id:'ship',n:'Ship',d:'Check everything before you share the link.',t:['launch']}];
+const TL={home:['Home','Search everything and browse sections'],stacks:['Stacks','Tool recipes and starter prompts'],websites:['Websites','How to design each kind of site'],flows:['Flows','Step-by-step journeys like sign-up and checkout'],style:['Style','Colours, fonts and spacing to paste in'],design:['Design','Colour schemes, themes, corners, shadows and visual styles'],components:['Components','Interface building blocks with previews'],mobile:['Mobile web','Phone patterns and app-like features'],micro:['Micro-interactions','Small animations that give feedback'],skills:['Claude skills','Skills to install for frontend, backend and testing'],backend:['Backend','Search, data, security and more'],fix:['Fix bugs','Symptoms, causes and what to tell your AI'],words:['Words','Terms and phrases for better AI results'],launch:['Launch','Checklist before you share the link']};
+const GR=[{id:'plan',n:'Plan',d:'Choose tools, site type, flows and style before you build.',t:['stacks','websites','flows','style','design']},{id:'build',n:'Build',d:'Find the right components, phone patterns and backend pieces.',t:['components','mobile','micro','backend','skills']},{id:'fix',n:'Fix',d:'Solve bugs and talk to your AI more clearly.',t:['fix','words']},{id:'ship',n:'Ship',d:'Check everything before you share the link.',t:['launch']}];
 const gOf=id=>GR.find(g=>g.t.includes(id));const last={};
 const icon=id=>document.querySelector(`.views a[data-v="${id}"] svg`).outerHTML;
 const sb=document.getElementById('srchbtn');sb.addEventListener('click',()=>{const o=document.body.classList.toggle('st');sb.setAttribute('aria-expanded',o);if(o)q.focus()});
@@ -1882,7 +1731,7 @@ document.addEventListener('input',e=>{
 document.addEventListener('paste',e=>{const r=e.target;if(!r.matches('.otp input'))return;const d=(e.clipboardData.getData('text')||'').replace(/\D/g,'').slice(0,4);if(!d)return;e.preventDefault();[...r.parentElement.children].forEach((x,k)=>x.value=d[k]||'')});
 document.addEventListener('scroll',e=>{const h=e.target;if(!(h instanceof Element)||!h.classList.contains('hs'))return;h.classList.toggle('dn',h.scrollTop>(h._y||0)&&h.scrollTop>30);h._y=h.scrollTop},true);
 
-{const UN={find:'needs',components:'components',mobile:'patterns',flows:'flows',websites:'site types',style:'styles',backend:'modules',fix:'symptoms',stacks:'recipes',launch:'checks',words:'terms',design:'patterns',micro:'interactions',skills:'skills'};
+{const UN={components:'components',mobile:'patterns',flows:'flows',websites:'site types',style:'styles',backend:'modules',fix:'symptoms',stacks:'recipes',launch:'checks',words:'terms',design:'patterns',micro:'interactions',skills:'skills'};
 document.getElementById('tiles').innerHTML=GR.map(g=>`<section class="tgrp"><h3>${g.n}<span>${g.d}</span></h3><div class="tiles">${g.t.map(id=>`<a class="tile" href="#${id}"><span class="ti">${icon(id)}</span><b>${TL[id][0]}</b><small>${TL[id][1]}</small><span class="n">${V[id].g.reduce((s,c)=>s+c.k.length,0)} ${UN[id]}</span></a>`).join('')}</div></section>`).join('');
 document.getElementById('qch').innerHTML=['login loop','dark mode','pagination','landing page','payments','Malayalam','blank page','date picker'].map(w=>`<button type="button" data-q="${w}">${w}</button>`).join('');
 const gq=document.getElementById('gq'),gres=document.getElementById('gres');let gt;
