@@ -110,7 +110,7 @@ dialog.msheet{margin:auto 0 0;width:100%;max-width:none;border:0;border-radius:2
 <header class="top band">
   <div class="wrap">
     <h1>Vibe coding cheat sheet</h1>
-    <p>Describe what you want, find what it is called, and copy a prompt for your AI. Covers UI components, mobile patterns, user flows, website types and backend building blocks.</p>
+    <p>Find what it's called. Copy a prompt for your AI.</p>
   </div>
 </header>
 <nav class="bar" aria-label="Sections and search"><div class="wrap">
@@ -553,20 +553,19 @@ html{scroll-padding-top:104px}
 <main>
 <div data-view="home">
   <section class="band hero"><div class="wrap">
-    <form class="gsearch" id="gform" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search everything: a need, component, bug or tool" aria-label="Search everything" autocomplete="off"><button class="b p" type="submit">Search</button></form>
-    <div class="qchips"><span class="hint">Try</span><span id="qch"></span></div>
+    <form class="gsearch" id="gform" role="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="gq" type="search" placeholder="Search everything" aria-label="Search everything" autocomplete="off"><button class="b p" type="submit">Search</button></form>
+    <div class="qchips"><span id="qch"></span></div>
     <div id="gres" aria-live="polite"></div>
   </div></section>
-  <section class="band" style="padding-top:8px"><div class="wrap"><h2 class="hh">Browse by stage</h2><div id="tiles"></div></div></section>
+  <section class="band" style="padding-top:8px"><div class="wrap"><h2 class="vh">Sections</h2><div id="tiles"></div></div></section>
 </div>
 
 <div data-view="components" hidden>
-  <div class="vi band"><div class="wrap"><h2>Components</h2><p>The building blocks of an interface, each with a live preview, the libraries known for it, how to design it well, and a prompt for your AI.</p></div></div>
+  <div class="vi band vh-band"><div class="wrap"><h2 class="vh">Components</h2></div></div>
   <div id="g-components"></div>
   <section class="rules band" id="rules">
   <div class="wrap">
     <h2>Rules every component has to pass</h2>
-    <p>Whichever library you choose, these checks decide whether a component feels finished. The strip below is one button drawn in every state it needs.</p>
     <div class="states" aria-label="Button states">
       <figure><button class="b p" type="button">Save</button><figcaption>Default</figcaption></figure>
       <figure><button class="b p" type="button" style="background:color-mix(in srgb,var(--ink) 80%,var(--em))">Save</button><figcaption>Hover</figcaption></figure>
@@ -594,7 +593,6 @@ html{scroll-padding-top:104px}
   <section class="libsec band" id="kits">
   <div class="wrap">
     <h2>Full component libraries</h2>
-    <p>The specialist libraries above do one component very well. These kits cover most of the catalogue in one consistent style.</p>
     <table class="lt stack">
       <thead><tr><th>Library</th><th>Works with</th><th>Best known for</th></tr></thead>
       <tbody id="kt"></tbody>
@@ -604,12 +602,11 @@ html{scroll-padding-top:104px}
 </div>
 
 <div data-view="mobile" hidden>
-  <div class="vi band"><div class="wrap"><h2>Mobile web</h2><p>Patterns that make a website feel at home on a phone: navigation within thumb reach, gestures, phone keyboards and app-like features. Several previews work for real when you open this page on your phone.</p></div></div>
+  <div class="vi band vh-band"><div class="wrap"><h2 class="vh">Mobile web</h2></div></div>
   <div id="g-mobile"></div>
   <section class="rules band" id="mrules">
     <div class="wrap">
       <h2>Rules for any website on a phone</h2>
-      <p>Check these before calling a page mobile friendly.</p>
       <div class="rgrid">
         <div><h3>Start at 360 px wide</h3><p>Design the smallest screen first, then add columns at breakpoints such as 640, 768, 1024 and 1280 px.</p></div>
         <div><h3>Never block zoom</h3><p>Use width=device-width, initial-scale=1 in the viewport tag, without maximum-scale or user-scalable=no.</p></div>
@@ -627,19 +624,17 @@ html{scroll-padding-top:104px}
   <section class="libsec band" id="mkits">
     <div class="wrap">
       <h2>Mobile web kits and PWA tools</h2>
-      <p>Component kits that look and behave like phone apps, and tools that make a website installable and usable offline.</p>
       <table class="lt stack"><thead><tr><th>Library</th><th>Works with</th><th>Best known for</th></tr></thead><tbody id="mkt"></tbody></table>
     </div>
   </section>
 </div>
 
 <div data-view="flows" hidden>
-  <div class="vi band"><div class="wrap"><h2>User flows</h2><p>The step-by-step journeys people take through a product, from signing up to checking out: the order that works, and the mistakes that make people give up.</p></div></div>
+  <div class="vi band vh-band"><div class="wrap"><h2 class="vh">User flows</h2></div></div>
   <div id="g-flows"></div>
   <section class="rules band" id="fprin">
     <div class="wrap">
       <h2>Principles for designing any flow</h2>
-      <p>The same checks apply whether the flow has two steps or twelve.</p>
       <div class="rgrid">
         <div><h3>Start from the job</h3><p>Write down what the person is trying to finish, and cut every step that doesn't help them finish it.</p></div>
         <div><h3>Map the happy path, then the branches</h3><p>Errors, empty data, slow network, the back button, a closed tab halfway through. Each needs a designed answer.</p></div>
@@ -656,12 +651,11 @@ html{scroll-padding-top:104px}
 </div>
 
 <div data-view="websites" hidden>
-  <div class="vi band"><div class="wrap"><h2>Website types</h2><p>How to design each kind of website, from landing pages to dashboards: its main job, the pages and sections it needs, a layout sketch, and what to get right.</p></div></div>
+  <div class="vi band vh-band"><div class="wrap"><h2 class="vh">Website types</h2></div></div>
   <div id="g-websites"></div>
   <section class="rules band" id="sq">
     <div class="wrap">
       <h2>Answer these before designing any site</h2>
-      <p>The answers decide the layout, the components and the tone more than any trend does.</p>
       <div class="rgrid">
         <div><h3>Who visits, and why?</h3><p>Name the two or three main groups and the task each one came to do.</p></div>
         <div><h3>What is the one job?</h3><p>Sell, inform, sign up, get work done. Every page gets one main action that serves it.</p></div>
@@ -675,12 +669,11 @@ html{scroll-padding-top:104px}
 </div>
 
 <div data-view="style" hidden>
-  <div class="vi band"><div class="wrap"><h2>Style</h2><p>Design quick picks. Paste one style into your first prompt, or into your AI tool's project instructions, so every screen it builds shares the same colours, fonts and spacing. Each card also gives the CSS variables to copy.</p></div></div>
+  <div class="vi band vh-band"><div class="wrap"><h2 class="vh">Style</h2></div></div>
   <div id="g-style"></div>
   <section class="rules band" id="srules">
     <div class="wrap">
       <h2>Keep every AI-built screen consistent</h2>
-      <p>AI tools drift: each new screen invents its own greys, sizes and corners unless you pin them down.</p>
       <div class="rgrid">
         <div><h3>Set the style before the first screen</h3><p>Paste a style prompt first, and ask the AI to put the tokens in one CSS file or Tailwind theme.</p></div>
         <div><h3>Save it in project instructions</h3><p>Claude Projects, a CLAUDE.md file, Cursor rules or your builder's knowledge settings, so every request follows it.</p></div>
@@ -696,12 +689,11 @@ html{scroll-padding-top:104px}
 </div>
 
 <div data-view="backend" hidden>
-  <div class="vi band"><div class="wrap"><h2>Backend</h2><p>The server-side pieces most web apps need, from search, sorting and filtering to payments and background jobs. Each card shows which approach to pick for your situation, the algorithms involved, and the tools that do it.</p></div></div>
+  <div class="vi band vh-band"><div class="wrap"><h2 class="vh">Backend</h2></div></div>
   <div id="g-backend"></div>
   <section class="rules band" id="bsafe">
     <div class="wrap">
       <h2>Check AI-written backend code for these</h2>
-      <p>AI tools write working code fast, but these gaps are common. Ask your AI to check each one before you launch.</p>
       <div class="rgrid">
         <div><h3>No secret keys in the frontend</h3><p>API keys belong in server environment variables. Anything in browser code can be read by anyone.</p></div>
         <div><h3>Every request checks who is asking</h3><p>Sign-in and permission checks run on the server for every route, not just in the interface.</p></div>
@@ -719,17 +711,16 @@ html{scroll-padding-top:104px}
 </div>
 
 <div data-view="fix" hidden>
-  <div class="vi band"><div class="wrap"><h2>Fix bugs</h2><p>Find the symptom that matches what you see. Each card lists the usual causes, what you can check yourself in a minute, and exactly what to tell your AI. Search for words from the error message.</p></div></div>
+  <div class="vi band vh-band"><div class="wrap"><h2 class="vh">Fix bugs</h2></div></div>
   <div id="g-fix"></div>
 </div>
 
 <div data-view="stacks" hidden>
-  <div class="vi band"><div class="wrap"><h2>Stack recipes</h2><p>Tried-and-tested tool combinations for common projects, with a starter prompt that sets up the first working piece. Popular tools get better results, because AI tools have seen far more of their code.</p></div></div>
+  <div class="vi band vh-band"><div class="wrap"><h2 class="vh">Stack recipes</h2></div></div>
   <div id="g-stacks"></div>
   <section class="rules band" id="kprin">
     <div class="wrap">
       <h2>Choosing a stack</h2>
-      <p>The right tools matter less than sticking with a sensible set.</p>
       <div class="rgrid">
         <div><h3>Pick popular, proven tools</h3><p>AI tools have seen far more Next.js, Postgres and Tailwind code than niche tools, so they make fewer mistakes.</p></div>
         <div><h3>One language end to end</h3><p>TypeScript on both the frontend and backend means less to learn and fewer mismatches.</p></div>
@@ -745,17 +736,16 @@ html{scroll-padding-top:104px}
 </div>
 
 <div data-view="design" hidden>
-  <div class="vi band"><div class="wrap"><h2>Design foundations</h2><p>Colour schemes, themes, corner radius, shadows, visual styles and type. Each card has a live preview, rules, CSS to copy and a prompt for your AI.</p></div></div>
+  <div class="vi band vh-band"><div class="wrap"><h2 class="vh">Design foundations</h2></div></div>
   <div id="g-design"></div>
 </div>
 
 <div data-view="micro" hidden>
-  <div class="vi band"><div class="wrap"><h2>Micro-interactions</h2><p>Small animations that confirm an action, show progress or guide attention. Every preview works: tap, hover or type to try it.</p></div></div>
+  <div class="vi band vh-band"><div class="wrap"><h2 class="vh">Micro-interactions</h2></div></div>
   <div id="g-micro"></div>
   <section class="rules band" id="mirules">
     <div class="wrap">
       <h2>Rules for motion</h2>
-      <p>Good micro-interactions are felt more than noticed.</p>
       <div class="rgrid">
         <div><h3>Every animation has a job</h3><p>Confirm an action, show a change of state, or point to what's new. If it does none of these, cut it.</p></div>
         <div><h3>Fast by default</h3><p>100 ms for presses, 200–300 ms for panels. Longer only for rare, big moments.</p></div>
@@ -771,12 +761,12 @@ html{scroll-padding-top:104px}
 </div>
 
 <div data-view="skills" hidden>
-  <div class="vi band"><div class="wrap"><h2>Claude skills for web apps</h2><p>Skills are folders of instructions that teach Claude a job, such as designing UI, testing in a browser or using Supabase correctly. These are the ones web developers install most, with install commands and a prompt to try each one.</p></div></div>
+  <div class="vi band vh-band"><div class="wrap"><h2 class="vh">Claude skills for web apps</h2></div></div>
   <div id="g-skills"></div>
   <section class="rules band" id="cred">
     <div class="wrap">
       <h2>What Reddit and the community say</h2>
-      <p>Gathered from reports and roundups that cite r/ClaudeAI threads, plus skill directories and skill authors, as of December 2026.</p>
+      <p class="note">From r/ClaudeAI roundups and skill directories, December 2026.</p>
       <div class="rgrid">
         <div><h3>Install fewer, better skills</h3><p>A widely shared r/ClaudeAI post found about half of one developer's installed skills never fired, yet still cost around 23,000 tokens of context every session.</p></div>
         <div><h3>About 30 is a practical ceiling</h3><p>One Reddit commenter put it plainly: the start-up scan costs about 100 tokens per skill, which starts to hurt past 30.</p></div>
@@ -792,7 +782,6 @@ html{scroll-padding-top:104px}
   <section class="rules band" id="chow">
     <div class="wrap">
       <h2>How to add a skill</h2>
-      <p>The same skill format works in the Claude app, Claude Code and other agents.</p>
       <div class="rgrid">
         <div><h3>Claude app</h3><p>Settings > Capabilities: turn on code execution and file creation. Then Customize > Skills to switch skills on.</p></div>
         <div><h3>Upload your own</h3><p>Zip the skill folder, then Plugins > Add > Upload plugin. On older layouts: Customize > Skills > + > Create skill > Upload a skill.</p></div>
@@ -806,19 +795,18 @@ html{scroll-padding-top:104px}
   <section class="libsec band" id="cstart">
     <div class="wrap">
       <h2>Starter sets</h2>
-      <p>A few skills per project type, so you don't install everything.</p>
       <table class="lt stack"><thead><tr><th>Project</th><th>Install these</th></tr></thead><tbody id="cst"></tbody></table>
     </div>
   </section>
 </div>
 
 <div data-view="words" hidden>
-  <div class="vi band"><div class="wrap"><h2>Words that get better AI results</h2><p>Using the right term tells your AI exactly what you mean. Each card explains a word in plain language and gives a line you can paste into your prompt. Start with the phrases: they change how the AI works on every request.</p></div></div>
+  <div class="vi band vh-band"><div class="wrap"><h2 class="vh">Words that get better AI results</h2></div></div>
   <div id="g-words"></div>
 </div>
 
 <div data-view="launch" hidden>
-  <div class="vi band"><div class="wrap"><h2>Launch checklist</h2><p>Work through this before you share your app's link: domain, search engines, link previews, privacy pages, analytics, backups and speed. Your ticks are saved in this browser only. Each item has a prompt to hand the job to your AI.</p>
+  <div class="vi band"><div class="wrap"><h2 class="vh">Launch checklist</h2><p class="note">Ticks are saved in this browser only.</p>
   <div class="prog"><div class="row sb"><b id="lp" aria-live="polite"></b><button class="b sm" type="button" id="lreset">Clear ticks</button></div><div class="pbar"><span id="lpb"></span></div></div></div></div>
   <div id="g-launch"></div>
 </div>
@@ -826,7 +814,7 @@ html{scroll-padding-top:104px}
 
 
 <section class="band" id="none" aria-live="polite"><div class="wrap"><p id="nonet"></p><button class="b" id="clr" type="button">Clear search</button></div></section>
-<footer class="band"><div class="wrap"><p>Library and tool picks reflect what is widely used as of 2026. Projects get renamed, change owners or go quiet, so check recent releases before adopting one.</p></div></footer>
+<footer class="band"><div class="wrap"><p>Tool picks as of 2026. Check recent releases before adopting one.</p></div></footer>
 
 <dialog id="dRename"><form method="dialog"><h3>Rename file</h3><label class="col" style="max-width:none">File name<input class="f" value="Q3 budget draft"></label><div class="row" style="justify-content:flex-end;margin-top:16px"><button class="b" value="cancel">Cancel</button><button class="b p" value="ok">Rename</button></div></form></dialog>
 <dialog id="dDelete"><form method="dialog"><h3>Delete 3 files?</h3><p>They'll move to Trash and be removed for good after 30 days.</p><div class="row" style="justify-content:flex-end"><button class="b" value="cancel" autofocus>Keep files</button><button class="b d" value="ok">Delete files</button></div></form></dialog>
@@ -1214,7 +1202,7 @@ const prompt=(x,v)=>{
  if(v=='backend')return `Add ${lf(x.n)} to my web app's backend, ${lf(x.a)}. Choose the approach that fits: ${x.lad.map(([w,c])=>`${lf(w)}: ${c}`).join('; ')}. Ask me which case applies if it isn't clear. Relevant techniques: ${x.k.join(', ')}. ${rules(x)}`;
  return `Add a ${lf(x.n)} (${x.a.replace(/^Also called /,'').replace(/;.*$/,'')}) to my web app. Suitable libraries: ${x.l.slice(0,3).join(', ')}; use the one that fits my stack. ${rules(x)} Make it keyboard accessible and mobile friendly.`;
 };
-const ai=t=>`<details class="ai"><summary>Prompt for your AI</summary><p>${esc(t)}</p><button class="b sm" type="button" data-cp>Copy prompt</button></details>`;
+const ai=t=>`<details class="ai"><summary>AI prompt</summary><p>${esc(t)}</p><button class="b sm" type="button" data-cp>Copy prompt</button></details>`;
 const lum=h=>{const n=parseInt(h.slice(1),16),c=[n>>16,(n>>8)&255,n&255].map(v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4});return .2126*c[0]+.7152*c[1]+.0722*c[2]};
 const onc=h=>lum(h)>.35?'#000':'#fff';
 const ff=a=>a.map(f=>`"${f}"`).join(',')+',system-ui,sans-serif';
@@ -1672,7 +1660,7 @@ Cs("Document skills","By Anthropic, official","docx, pdf, xlsx and pptx skills l
 ];
 const STARTERS=[["Any web app","frontend-design, webapp-testing, Superpowers"],["Next.js with Supabase","frontend-design, React best practices, shadcn/ui skill, Supabase skills"],["App on Cloudflare","Cloudflare skills, frontend-design, Playwright CLI"],["Selling something","Stripe skills, Web design guidelines, Trail of Bits security"],["AI chatbot or MCP tool","claude-api, mcp-builder, Supabase skills"],["Before launch","Web design guidelines, Trail of Bits security, webapp-testing"]];
 
-const V={components:{g:C,ph:'Search components',lab:'Libraries known for it'},mobile:{g:M,ph:'Search patterns',lab:'Libraries and tools'},flows:{g:F,ph:'Search flows',lab:'Tools that help'},websites:{g:W,ph:'Search sites',lab:'Build with',kl:'Key pages and sections'},style:{g:S,ph:'Search styles',lab:'Fonts',kl:'Colours'},launch:{g:L,ph:'Search checklist',lab:'Tools'},words:{g:G,ph:'Search words'},fix:{g:X,ph:'Search symptoms'},stacks:{g:K2,ph:'Search stacks',lab:'Tools'},design:{g:D,ph:'Search design',lab:'Tools'},micro:{g:MIC,ph:'Search interactions',lab:'Libraries'},skills:{g:SKL,ph:'Search skills'},backend:{g:B,ph:'Search backend',lab:'Tools and services',kl:'Algorithms and techniques'}};
+const V={components:{g:C,ph:'Search components',lab:'Libraries'},mobile:{g:M,ph:'Search patterns',lab:'Libraries and tools'},flows:{g:F,ph:'Search flows',lab:'Tools'},websites:{g:W,ph:'Search sites',lab:'Build with',kl:'Key pages and sections'},style:{g:S,ph:'Search styles',lab:'Fonts',kl:'Colours'},launch:{g:L,ph:'Search checklist',lab:'Tools'},words:{g:G,ph:'Search words'},fix:{g:X,ph:'Search symptoms or errors'},stacks:{g:K2,ph:'Search stacks',lab:'Tools'},design:{g:D,ph:'Search design',lab:'Tools'},micro:{g:MIC,ph:'Search interactions',lab:'Libraries'},skills:{g:SKL,ph:'Search skills'},backend:{g:B,ph:'Search backend',lab:'Tools and services',kl:'Algorithms and techniques'}};
 const card=(x,v)=>{const id='c-'+v+'-'+slug(x.n);
  if(v=='skills')return `<article class="card" id="${id}" data-s="${esc([x.n,x.a,x.j,...x.u].join(' ').toLowerCase())}"><h3>${x.n}</h3><p class="aka">${x.a}${x.pop?`<br><span class="popn">${x.pop}</span>`:''}</p><div class="pv"><div class="term"><pre>${x.ins.map(([l,c])=>`<span># ${esc(l)}</span>\n${esc(c)}`).join('\n')}</pre><button class="b sm" type="button" data-cp>Copy</button></div></div><div class="meta"><div><h4>What it does</h4><p class="job">${x.j}</p></div><div><h4>Use it for</h4><div class="libs">${x.u.map(t=>lib(t)).join('')}</div></div><div><h4>Tips</h4><ul class="do">${x.d.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div><div><h4>Watch out</h4><ul class="no">${x.x.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div><div class="say"><span class="hint">Try asking</span><p>${esc(x.e)}</p><button class="b sm" type="button" data-cp>Copy</button></div></div></article>`;
  if(v=='fix')return `<article class="card need bug" id="${id}" data-s="${esc([x.n,x.a,...x.c,...(x.s||[]),x.e].join(' ').toLowerCase())}"><div><h3>${x.n}</h3><p class="aka" style="margin:4px 0 0">${x.a}</p></div><div><h4>Likely causes</h4><ul class="bl">${x.c.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>${x.s?`<div><h4>Check yourself</h4><ol class="bl">${x.s.map(t=>`<li>${esc(t)}</li>`).join('')}</ol></div>`:''}<div class="say"><span class="hint">Tell your AI</span><p>${esc(x.e)}</p><button class="b sm" type="button" data-cp>Copy</button></div></article>`;
@@ -1680,7 +1668,7 @@ const card=(x,v)=>{const id='c-'+v+'-'+slug(x.n);
  if(v=='words')return `<article class="card need wd" id="${id}" data-s="${esc([x.n,x.a,x.m,x.e].join(' ').toLowerCase())}"><div><h3>${x.n}</h3><p class="aka" style="margin:4px 0 0">${x.a}</p></div><p class="tip" style="color:var(--ink)">${x.m}</p><div class="say"><span class="hint">Say it like this</span><p>${esc(x.e)}</p><button class="b sm" type="button" data-cp>Copy</button></div></article>`;
  if(v=='launch')return `<article class="card chk" id="${id}" data-s="${esc([x.n,x.a,...x.l].join(' ').toLowerCase())}"><label class="ck"><input type="checkbox" data-lk="${id}"><span><b>${x.n}</b><span>${x.a}</span></span></label><div class="libs">${x.l.map(l=>lib(l)).join('')}</div>${ai(prompt(x,v))}</article>`;
  return `<article class="card" id="${id}" data-s="${esc([x.n,x.a,x.j||'',...x.l,...(x.k||[])].join(' ').toLowerCase())}"><h3>${x.n}</h3><p class="aka">${x.a}</p><div class="pv">${x.p}</div><div class="meta">${x.j?`<div><h4>Main job</h4><p class="job">${x.j}</p></div>`:''}${x.k?`<div><h4>${x.kl||V[v].kl}</h4><div class="libs">${x.k.map(t=>`<span class="lib" style="background:none;border:1px solid var(--ln)">${t}</span>`).join('')}</div></div>`:''}<div><h4>${x.lab||V[v].lab}</h4><div class="libs">${x.l.map(l=>lib(l)).join('')}</div></div><div><h4>Do</h4><ul class="do">${x.d.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div><div><h4>Avoid</h4><ul class="no">${x.x.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></div>${ai(prompt(x,v))}${x.css?`<details class="ai"><summary>CSS variables</summary><pre><code>${esc(x.css)}</code></pre><button class="b sm" type="button" data-cp>Copy CSS</button></details>`:''}</div></article>`};
-for(const [id,v] of Object.entries(V))document.getElementById('g-'+id).innerHTML=v.g.map(c=>`<section class="sec band" id="${c.id}" data-c="${c.id}"><div class="wrap"><header class="sh"><div><h2>${c.n}</h2><span>${c.k.length}</span></div><p>${c.b}</p></header><div class="cards">${c.k.map(x=>card(x,id)).join('')}</div></div></section>`).join('');
+for(const [id,v] of Object.entries(V))document.getElementById('g-'+id).innerHTML=v.g.map(c=>`<section class="sec band" id="${c.id}" data-c="${c.id}"><div class="wrap"><header class="sh"><div><h2>${c.n}</h2><span>${c.k.length}</span></div>${c.id=='l-legal'?'<p>Not legal advice.</p>':''}</header><div class="cards">${c.k.map(x=>card(x,id)).join('')}</div></div></section>`).join('');
 const libCell=(r)=>{const u=libUrl(r[0]);return u?`<a href="${u}" target="_blank" rel="noopener">${r[0]}</a>`:r[0]};
 document.getElementById('kt').innerHTML=KITS.map(r=>`<tr><td>${libCell(r)}</td>${r.slice(1).map(t=>`<td>${t}</td>`).join('')}</tr>`).join('');
 document.getElementById('cst').innerHTML=STARTERS.map(r=>`<tr>${r.map(t=>`<td>${t}</td>`).join('')}</tr>`).join('');
@@ -1732,8 +1720,8 @@ document.addEventListener('paste',e=>{const r=e.target;if(!r.matches('.otp input
 document.addEventListener('scroll',e=>{const h=e.target;if(!(h instanceof Element)||!h.classList.contains('hs'))return;h.classList.toggle('dn',h.scrollTop>(h._y||0)&&h.scrollTop>30);h._y=h.scrollTop},true);
 
 {const UN={components:'components',mobile:'patterns',flows:'flows',websites:'site types',style:'styles',backend:'modules',fix:'symptoms',stacks:'recipes',launch:'checks',words:'terms',design:'patterns',micro:'interactions',skills:'skills'};
-document.getElementById('tiles').innerHTML=GR.map(g=>`<section class="tgrp"><h3>${g.n}<span>${g.d}</span></h3><div class="tiles">${g.t.map(id=>`<a class="tile" href="#${id}"><span class="ti">${icon(id)}</span><b>${TL[id][0]}</b><small>${TL[id][1]}</small><span class="n">${V[id].g.reduce((s,c)=>s+c.k.length,0)} ${UN[id]}</span></a>`).join('')}</div></section>`).join('');
-document.getElementById('qch').innerHTML=['login loop','dark mode','pagination','landing page','payments','Malayalam','blank page','date picker'].map(w=>`<button type="button" data-q="${w}">${w}</button>`).join('');
+document.getElementById('tiles').innerHTML=GR.map(g=>`<section class="tgrp"><h3>${g.n}</h3><div class="tiles">${g.t.map(id=>`<a class="tile" href="#${id}"><span class="ti">${icon(id)}</span><b>${TL[id][0]}</b><span class="n">${V[id].g.reduce((s,c)=>s+c.k.length,0)} ${UN[id]}</span></a>`).join('')}</div></section>`).join('');
+document.getElementById('qch').innerHTML=['login loop','dark mode','payments','blank page'].map(w=>`<button type="button" data-q="${w}">${w}</button>`).join('');
 const gq=document.getElementById('gq'),gres=document.getElementById('gres');let gt;
 const run=()=>{const s=gq.value.trim().toLowerCase();if(!s){gres.innerHTML='';return}const ws=s.split(/\s+/),hits={};let n=0;for(const c of document.querySelectorAll('[data-view]:not([data-view=home]) .card')){if(!ws.every(w=>c.dataset.s.includes(w)))continue;const v=c.closest('[data-view]').dataset.view;(hits[v]=hits[v]||[]).push({id:c.id,t:(c.querySelector('h3')||c.querySelector('.ck b')).textContent,s:(c.querySelector('.aka,.tip,.ck span span')||{}).textContent||''});n++}
 if(!n){gres.innerHTML=`<p class="grh">Nothing matches “${esc(gq.value)}”. Try fewer words, or browse the sections below.</p>`;return}
@@ -1852,6 +1840,26 @@ body[data-v=home] .r1{justify-content:center}
 .pv .b{border-radius:8px}
 .pv .b.p{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 @media (prefers-reduced-motion:reduce){.tile,.tile .ti svg{transition:none}.tile:hover{translate:none}.tile:hover .ti svg{scale:1}}
+
+/* Simplified UI */
+.vh{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.vh-band{padding:0!important}
+.vi .note,.rules .note{margin:0 0 4px;font-size:13px;color:var(--mu)}
+body:not([data-v=home]) .top p{display:none}
+body:not([data-v=home]) .top{padding-top:14px;padding-bottom:8px}
+body:not([data-v=home]) .top h1{font-size:clamp(20px,2.6vw,26px)}
+.tgrp h3{font-size:13px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:var(--mu)}
+.tiles{grid-template-columns:repeat(auto-fill,minmax(min(100%,190px),1fr));gap:8px}
+.tile{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;padding:10px 12px;border-radius:12px;overflow:visible}
+.tile:hover{translate:none;box-shadow:none;border-color:var(--em)}
+.tile .ti{grid-row:span 2;width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--c1),var(--c2))}
+.tile .ti::before,.tile .ti::after{display:none}
+.tile .ti svg{width:20px;height:20px}
+.tile:hover .ti svg{scale:1}
+.tile b,.tile span.n{padding:0!important}
+.tile b{font-size:15px;align-self:end}
+.tile span.n{font-size:12px;align-self:start}
+@media (max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.tile{column-gap:10px;padding:9px 10px}.tile .ti{width:32px;height:32px}.tile .ti svg{width:18px;height:18px}.tile b{font-size:14px}}
 </style>
 </body>
 </html>
